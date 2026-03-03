@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submission Result</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 400px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .success { color: green; }
+        .failed { color: red; }
+        .pending { color: orange; }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #007bff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h2>Submission Status</h2>
+        <p id="status"></p>
+        <p id="time"></p>
+
+        <a href="/">Go Back</a>
+    </div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const status = params.get("status");
+const timestamp = params.get("timestamp");
+
+document.getElementById("status").innerHTML =
+    "Status: <span class='" + status + "'>" + status.toUpperCase() + "</span>";
+
+document.getElementById("time").innerHTML =
+    "Timestamp: " + timestamp;
+</script>
+
+</body>
+</html>

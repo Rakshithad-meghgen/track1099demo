@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cambiar Education | Vendor Portal</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            background: #eef2f7;
+        }
+
+        .navbar {
+            background: #1f3c88;
+            color: white;
+            padding: 18px 40px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .navbar span {
+            font-weight: 400;
+            font-size: 14px;
+            margin-left: 10px;
+            opacity: 0.8;
+        }
+
+        .main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80vh;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 40px 50px;
+            border-radius: 14px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+            text-align: center;
+            width: 420px;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-size: 24px;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4facfe;
+        }
+
+        button {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: white;
+            border: none;
+            padding: 14px 22px;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(79,172,254,0.4);
+        }
+
+        .footer {
+            background: #1f3c88;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-size: 13px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .success { background: #e6ffed; color: #155724; }
+        .failed { background: #ffe6e6; color: #721c24; }
+        .pending { background: #fff8e1; color: #856404; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        Cambiar Education
+        <span>Vendor Tax Compliance Portal</span>
+    </div>
+
+    <div class="main">
+        <div class="card" id="cardContent">
+            <h2>Vendor Tax Information</h2>
+            <p>
+                Please complete your W-9 or W-8 submission securely.
+                All sensitive tax information is processed through Avalara Track1099.
+            </p>
+
+            <button onclick="startW9()">Start W-9 / W-8 Submission</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        Secure Processing Powered by Avalara Track1099
+    </div>
+
+<script>
+function startW9() {
+
+    const card = document.getElementById("cardContent");
+
+    card.innerHTML = `
+        <h2>Form W-9 / W-8</h2>
+
+        <form id="w9Form">
+            <input type="text" name="name" placeholder="Legal Name" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="text" name="tax_id" placeholder="Tax ID (SSN/EIN)" required>
+
+            <button type="submit">Submit Form</button>
+        </form>
+
+    `;
+document.getElementById("w9Form").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const name = document.querySelector("input[name='name']").value;
+    const email = document.querySelector("input[name='email']").value;
+    const tax_id = document.querySelector("input[name='tax_id']").value;
+
+    try {
+        const response = await fetch("http://localhost:8080/submit-w9", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: name,
+                email: email,
+                tax_id: tax_id
+            })
+        });
+
+        const result = await response.json();
+
+        // 🔥 Redirect to result page
+        window.location.href =
+            "result.html?status=" + result.status +
+            "&timestamp=" + result.timestamp;
+
+    } catch (error) {
+        alert("Backend connection failed. Make sure backend container is running.");
+    }
+});
+    
+}
+</script>
+
+</body>
+</html>
